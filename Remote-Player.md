@@ -72,7 +72,7 @@ env/bin/pip install -r /tmp/req.txt
 
 That `grep` leaves out two optional packages:
 
-- **PySide6** is only for FieldStation42's "web" channels. It's huge, and the server handles those channels differently anyway.
+- **PySide6** is the full Qt toolkit. It's huge, and most of it is for FieldStation42's "web" channels, which the server handles differently anyway. A smaller part of it, **PySide6-Essentials**, runs the on-screen channel banner. See [Channel banner (optional)](#channel-banner-optional) below.
 - **evdev** is for a USB remote control. It needs a compiler to install. If you want a remote, run `sudo apt-get install -y build-essential python3-dev` first and skip the grep.
 
 Don't worry about picking a version. The first sync switches FieldStation42 to the exact version the server runs.
@@ -151,6 +151,56 @@ EOF
 
 **Don't reboot yet.** The player has no channels until the first sync. Go on to [Syncing a Remote Player](Syncing-a-Remote-Player), then reboot at the end of that page.
 
+## Channel banner (optional)
+
+FieldStation42 can show the channel number and name for a few seconds whenever you change the channel, like a cable box. For music videos with `.nfo` files, it can also show the artist and song when each video starts. Both need a little more software.
+
+1. Install Qt's basic parts and a few system libraries:
+
+```bash
+sudo apt-get install -y --no-install-recommends picom libxcb-cursor0 libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 \
+  libxcb-keysyms1 libxcb-render-util0 libxcb-xinerama0 libxcb-shape0 libegl1 libgl1 libopengl0 libfontconfig1 libdbus-1-3
+~/FieldStation42/env/bin/pip install PySide6-Essentials
+```
+
+2. Tell the banner what to show. Save this as `~/FieldStation42/osd/osd.json`. The black lines are drop shadows that make the text readable on bright pictures:
+
+```json
+[
+  {"type": "StatusDisplay", "format_text": "{channel_number}  {network_name}", "font_size": 46,
+   "text_color": [0, 0, 0, 220], "display_time": 4.0, "x_margin": 0.0825, "y_margin": 0.0835},
+  {"type": "StatusDisplay", "format_text": "{channel_number}  {network_name}", "font_size": 46,
+   "text_color": [80, 255, 80, 240], "display_time": 4.0, "x_margin": 0.08, "y_margin": 0.08},
+  {"type": "StatusDisplay", "format_text": "{title}", "font_size": 30,
+   "text_color": [0, 0, 0, 220], "display_time": 4.0, "x_margin": 0.0825, "y_margin": 0.2035},
+  {"type": "StatusDisplay", "format_text": "{title}", "font_size": 30,
+   "text_color": [255, 255, 255, 240], "display_time": 4.0, "x_margin": 0.08, "y_margin": 0.2}
+]
+```
+
+3. Start it from `~/.xinitrc`. Add these two lines just before the `systemd-cat ... field_player.py` line:
+
+```bash
+picom -b --backend xrender
+(sleep 8; exec systemd-cat -t fs42-osd env/bin/python3 fs42/osd/main.py) &
+```
+
+The banner is a see-through window on top of the video. `picom` is a small compositor that makes the see-through parts actually see-through. Without it, they'd show as black. The banner starts a few seconds after the player, so its window ends up on top.
+
+4. Restart the X session so the new `.xinitrc` is used. Don't just restart the player, because the running session already has the old file open:
+
+```bash
+kill $(pgrep -x xinit)
+```
+
+To make the music-video text bigger or smaller, save this as `~/FieldStation42/confs/main_config.json` and change the numbers. The sync never overwrites this file.
+
+```json
+{"overlay_conf": {"overlay_title_size": 46, "overlay_body_size": 34}}
+```
+
+On an older PC, check the CPU first. Current Qt needs a CPU with SSE4.2 (`grep -c sse4_2 /proc/cpuinfo` should print more than 0). If yours doesn't have it, see FieldStation42's `docs/RUNNING_ON_OLD_CPUS.md`.
+
 ## Using the player
 
 **Change the channel by hand** (from an SSH login). This tunes to channel 52:
@@ -179,4 +229,4 @@ pkill -f field_player.py
 
 The autologin brings it back about 10 seconds later.
 
-A warning about `ticker` in the log is normal when PySide6 isn't installed. You can ignore it.
+Without PySide6-Essentials, the log shows `No module named 'PySide6'` errors now and then. They're harmless: the player keeps playing.

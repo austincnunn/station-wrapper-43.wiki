@@ -90,8 +90,13 @@ hwdec=auto-safe
 profile=fast
 # never show a mouse pointer on the TV
 cursor-autohide=always
+# no subtitles unless you turn them on
+sid=no
+sub-auto=no
 EOF
 ```
+
+The last two lines turn subtitles off. Without them, mpv shows subtitles on any video that marks a subtitle track as "default", which many do, and it also loads `.srt` files that sit next to a video.
 
 ## 6. Boot straight into the TV
 

@@ -31,6 +31,8 @@ graph TD
 
 You don't need the player. The server works fine by itself with Emby or Jellyfin. Add the player later if you want channels on a TV that has no Emby app, like an old CRT.
 
+The quickest way to set up a player is [client mode](Client-Mode-Player): the player runs the same Docker image as the server with `FS42_ROLE=client`, and copies the schedule about once a minute instead of every hour. The [Remote Player](Remote-Player) and [Syncing a Remote Player](Syncing-a-Remote-Player) pages show the older, manual way.
+
 ## Example machines
 
 The guides use these names and addresses. Swap in your own.

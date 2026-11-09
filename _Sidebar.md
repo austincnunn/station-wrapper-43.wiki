@@ -3,8 +3,11 @@
 **Guides**
 1. [Server Setup](Server-Setup)
 2. [Making Channels](Making-Channels)
-3. [Remote Player](Remote-Player)
-4. [Syncing a Remote Player](Syncing-a-Remote-Player)
+3. [Client Mode Player](Client-Mode-Player) (the easy way to a TV)
+
+**The manual way to a TV**
+- [Remote Player](Remote-Player)
+- [Syncing a Remote Player](Syncing-a-Remote-Player)
 
 **Extras**
 - [Block Channels](Block-Channels)

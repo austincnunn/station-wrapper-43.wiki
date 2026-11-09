@@ -56,6 +56,7 @@ Extras:
 
 - [Block Channels](Block-Channels): channels that change shows by time of day, with little "bump" cards between them.
 - [Weather Channel](Weather-Channel): a retro WeatherStar 4000 channel.
+- [YouTube Channel](YouTube-Channel): YouTube's TV app as a channel you cast to from your phone.
 - [Backups](Backups): a nightly backup of your channels and schedules.
 - [Troubleshooting](Troubleshooting): problems people hit, and how to fix them.
 

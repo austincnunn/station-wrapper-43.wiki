@@ -9,6 +9,7 @@
 **Extras**
 - [Block Channels](Block-Channels)
 - [Weather Channel](Weather-Channel)
+- [YouTube Channel](YouTube-Channel)
 - [Backups](Backups)
 - [Troubleshooting](Troubleshooting)
 

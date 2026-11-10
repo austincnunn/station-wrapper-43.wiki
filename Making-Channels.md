@@ -53,6 +53,20 @@ A guide channel scrolls through what's on every channel, like the old cable guid
 4. **Picture shape**: pick widescreen for a modern TV. Pick **Standard (4:3)** for an old square TV.
 5. Save. It's on the air right away. There's nothing to build.
 
+### Add a pay-per-view channel
+
+A pay-per-view channel is a menu of movies. You page through the posters with the remote and press Enter to watch one from the start.
+
+1. **Stations → New station.**
+2. For the type, pick **Pay-per-view: pick a movie with the remote**.
+3. **Movies**: a folder inside your media, like `/mnt/media/movies`. Every video in it and in the folders inside it becomes one movie.
+4. Pick a style, and how long each movie stays on screen before the next one shows.
+5. Save. There's nothing to build.
+
+Each movie's title, year, plot and poster come from Emby or Jellyfin when it knows the movie (set `MEDIA_SERVER_URL` and `MEDIA_SERVER_API_KEY`), otherwise from the folder name, like `Airplane! (1980)`. New movies show up within half an hour.
+
+It only shows on a TV with a [Client Mode Player](Client-Mode-Player). Emby and Jellyfin don't get this channel, because they can't show a menu.
+
 ## Way 2: a script
 
 The Stations page can't show every FieldStation42 feature. Some, like the [block channels](Block-Channels) with bump cards, need the station's config written directly. A short Python script inside the container can do that.

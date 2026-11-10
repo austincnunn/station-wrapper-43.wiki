@@ -150,6 +150,24 @@ After changing `.env`, run `sudo docker compose up -d` again.
 
 The player runs FieldStation42's remote control page at `http://192.168.1.30:4242`. Open it on your phone.
 
+## Pay-per-view
+
+If the server has a [pay-per-view channel](Making-Channels#add-a-pay-per-view-channel), the player sets itself up for it. There is nothing to change on the player.
+
+- On that channel, the remote page's up and down buttons page through the movies, and **OK** (Enter) plays one.
+- The menu is a web page drawn by FieldStation42's own browser, which needs X. So while the server has a pay-per-view channel, the player starts a bare X server of its own inside the container, and mpv draws in it too. Without one, mpv draws straight to the screen as before.
+- X needs two more devices in `docker-compose.yml` (the file from step 4 has them):
+
+```yaml
+    devices:
+      - /dev/dri
+      - /dev/snd
+      - /dev/tty0
+      - /dev/tty7
+```
+
+`FS42_GAMMA` brightens the video, not the menu.
+
 ## Keeping it up to date
 
 The player and the server must run **the same version**. Update the server first, then the player:
@@ -172,4 +190,5 @@ If they don't match, both the player's log and the server's Status page say so.
 | `time zone ... is not the server's` | Set the same time zone on both (step 2), then restart the player. |
 | Black screen, nothing in the log about mpv | Something else has the screen. Turn off the desktop or X login, then `sudo docker compose restart`. |
 | Picture on the wrong output | Set `FS42_DRM_CONNECTOR`. |
+| `X did not start, so the pay-per-view station can't be shown` | Add `/dev/tty0` and `/dev/tty7` to the devices (see [Pay-per-view](#pay-per-view)), then `sudo docker compose up -d`. |
 | Choppy video on an old PC | Use `FS42_SCREEN=crt` or `FS42_MPV_PROFILE=fast`. Very new video formats (HEVC, AV1) may be too much for old graphics chips. |

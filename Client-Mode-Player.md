@@ -15,6 +15,7 @@ This only works on your own network (or a VPN like Tailscale). It is not made to
 
 - A server already set up from [Server Setup](Server-Setup), running a version with client mode.
 - A PC for the TV (`tv-player`, 192.168.1.30 in these guides) with Ubuntu Server (or any Linux with Docker). An old laptop is fine. Intel graphics decode most video for free.
+- An ARM PC (arm64, like a Raspberry Pi 4 or 5) works too: the image is built for both. This hasn't been tried on a Pi yet. A Pi 5 decodes H.264 on the CPU, which keeps up at 1080p.
 - The TV hooked to the PC. Any output works: HDMI, VGA, or an adapter to a CRT.
 
 ## 1. On the server: turn on client sync

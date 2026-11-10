@@ -5,6 +5,7 @@ This page sets up Station Wrapper 43 on `tv-server`. When you're done, you'll ha
 ## What you need
 
 - A Linux PC that is on all the time, with **Docker** and the **Docker Compose plugin**. These steps use Ubuntu, but any Linux with Docker works.
+- A regular x86 PC (amd64) or an ARM one (arm64, like a Raspberry Pi 4 or 5). Docker picks the right image on its own. On ARM every stream is encoded by the CPU, so a Pi manages only one or two at once.
 - Your videos, either on this PC or on a NAS share.
 - A few GB of free space on the PC's **own disk**. Not on a network share. You'll see why below.
 - Emby or Jellyfin, if you want to watch there. It can run on the same PC.

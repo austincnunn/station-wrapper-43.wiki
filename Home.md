@@ -16,17 +16,17 @@ graph TD
   nas[NAS: your videos]
   server[tv-server: Station Wrapper 43 in Docker]
   emby[Emby or Jellyfin]
-  player[tv-player: FieldStation42 player]
+  player[tv-player: Station Wrapper 43 in client mode]
   tv[A TV]
   nas -->|read-only share| server
   nas -->|read-only share| player
   server -->|live channels and guide| emby
-  server -->|schedule copy, every hour| player
+  server -->|schedule copy, every minute| player
   player --> tv
 ```
 
 - The **server** does all the planning. It builds every channel's schedule and serves the channels to Emby or Jellyfin.
-- The **player** is a second PC hooked up to a TV. It copies the server's schedule every hour and plays it. Both show the same thing at the same time, just like real TV.
+- The **player** is a second PC hooked up to a TV. It runs the same Docker image in client mode, copies the server's schedule about once a minute and plays it. Both show the same thing at the same time, just like real TV. It can also show [pay-per-view](Making-Channels#add-a-pay-per-view-channel) channels, a menu of movies you pick from with the remote.
 - Both read the videos straight from the NAS. Nothing gets copied or changed.
 
 You don't need the player. The server works fine by itself with Emby or Jellyfin. Add the player later if you want channels on a TV that has no Emby app, like an old CRT.
@@ -51,8 +51,9 @@ Start at the top and work down. Each page says what you need before you start.
 
 1. [Server Setup](Server-Setup): install Station Wrapper 43 and connect it to Emby or Jellyfin.
 2. [Making Channels](Making-Channels): build channels from the dashboard or with a script, and keep new episodes coming.
-3. [Remote Player](Remote-Player): set up a second PC that plays your channels on a TV.
-4. [Syncing a Remote Player](Syncing-a-Remote-Player): keep that PC showing the same thing as the server.
+3. [Client Mode Player](Client-Mode-Player): set up a second PC that plays your channels on a TV.
+
+The older, manual way to a TV: [Remote Player](Remote-Player) and [Syncing a Remote Player](Syncing-a-Remote-Player).
 
 Extras:
 

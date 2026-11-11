@@ -13,6 +13,7 @@
 - [Block Channels](Block-Channels)
 - [Weather Channel](Weather-Channel)
 - [YouTube Channel](YouTube-Channel)
+- [Emby Servers](Emby-Servers)
 - [Backups](Backups)
 - [Troubleshooting](Troubleshooting)
 

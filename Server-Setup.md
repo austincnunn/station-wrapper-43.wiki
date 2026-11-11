@@ -181,6 +181,36 @@ Jellyfin is almost the same: **Dashboard → Live TV**, then add the tuner and t
 
 There are no channels yet. Make some on the next page: [Making Channels](Making-Channels).
 
+## Changing settings from the dashboard
+
+Most of the `environment:` settings in `docker-compose.yml` can also be changed on the dashboard's **Settings** page (in the top bar): the pool sync (`SYNC_*`), the farm (`FARM_*`), followed folders (`FOLLOW_*`), the library scan, the schedule keeper's timing, prefetch (`PREFETCH_*`), and the media server address and path (`MEDIA_SERVER_URL`, `MEDIA_SERVER_MEDIA_ROOT`).
+
+Values you save on the Settings page are stored in `data/config/settings.json` and win over the compose file. Only the service that uses the changed setting is restarted. You can also configure [Client Mode Player](Client-Mode-Player) PCs and copy the server's sync token from the **Players** card on the same page.
+
+The container's role (`FS42_ROLE`), login switches (`DASHBOARD_LOGIN`, `DASHBOARD_EDIT`), folder paths and secrets (`MEDIA_SERVER_API_KEY`, `FS42_SYNC_TOKEN`) stay in `docker-compose.yml` and `.env`.
+
+## Optional: encode on an Intel GPU
+
+On an x86 PC with Intel graphics, live channel encoding can run on the GPU (`h264_vaapi`) instead of the CPU (`libx264`).
+
+1. Pass the GPU render node into the `station-wrapper-43` service in `docker-compose.yml`:
+
+```yaml
+    devices:
+      - /dev/dri/renderD128
+```
+
+2. In `~/fieldstation42/data/config/tuner/config.json`, set `"vcodec"` under `"video"` to `"h264_vaapi"` (and `"vaapi_device"` if your GPU is not `/dev/dri/renderD128`):
+
+```json
+  "video": {
+    "vcodec": "h264_vaapi",
+    "vaapi_device": "/dev/dri/renderD128"
+  }
+```
+
+3. Run `docker compose up -d` to apply. Change `"vcodec"` back to `"libx264"` at any time to encode on the CPU again.
+
 ## What runs inside the container
 
 You don't need to manage these. It helps to know they exist when you read the log.
@@ -194,6 +224,7 @@ You don't need to manage these. It helps to know they exist when you read the lo
 | Keeper | Adds schedule days so no channel ever runs out. It adds a day each morning. |
 | Farm | Makes genre folders from `.nfo` files. Videos with no `.nfo` go into `Unclassified`. |
 | Prefetch | Reads the next videos from the NAS into RAM ahead of time. |
+| Emby mirror | Optional ([Emby Servers](Emby-Servers)): mirrors chosen Emby Connect libraries into `media-links/Emby/` every 6 hours. |
 
 ## Your files
 
@@ -205,12 +236,16 @@ You don't need to manage these. It helps to know they exist when you read the lo
     ├── config/             mounted at /config
     │   ├── confs/*.json          one FieldStation42 config per channel
     │   ├── runtime/fs42_fluid.db the schedule and catalog database
-    │   ├── tuner/sources.json    the Sources page (live streams)
+    │   ├── tuner/config.json     tuner encoding and stream settings
+    │   ├── tuner/sources.json    the Sources page (live streams, 0600)
+    │   ├── tuner/emby.json       Emby Connect tokens and chosen libraries (0600)
+    │   ├── tuner/sync-token      the token client-mode players use (0600)
     │   ├── follows.json          followed folders
-    │   ├── settings.json         keeper settings
-    │   └── auth.json             the dashboard password (hashed)
+    │   ├── schedules.json        station designs saved by the Stations page
+    │   ├── settings.json         keeper settings, Settings-page overrides and player settings
+    │   └── auth.json             the dashboard password (hashed, 0600)
     └── catalog/            mounted at /app/catalog
-        ├── media-links/          the pool: one link per video
+        ├── media-links/          the pool: one link per video (plus Emby/ placeholders)
         └── by-genre/<list>/      the link folders your channels play
 ```
 

@@ -32,8 +32,8 @@ curl -s 'http://192.168.1.20:5004/xmltv.xml?refresh' > /dev/null
 
 Then, in Emby or Jellyfin, refresh the guide data (Live TV settings). Channels made on the Stations page show up by themselves after a short wait.
 
-**A channel plays the test pattern.**
-Its lists have no videos for that time slot, or its schedule ran out. The Stations page warns when a channel has less than a day left. Make sure **Keep schedules going** is on.
+**A channel is black (or shows an error or test pattern).**
+Off-air hours and the few seconds at the end of a block are black and silent on purpose (`/opt/assets/off-air.mp4`). If a channel is black when a show should be on, or shows a message in the corner, its lists have no videos for that time slot, a video file is missing, or its schedule ran out. The Stations page warns when a channel has less than a day left. Make sure **Keep schedules going** is on.
 
 **Building a loop channel fails with `LiquidLoopBlock requires content`.**
 A loop station only plays videos sitting directly in its folder, not in subfolders. See [Making Channels](Making-Channels#a-loop-channel).
@@ -41,8 +41,8 @@ A loop station only plays videos sitting directly in its folder, not in subfolde
 **New episodes never show up.**
 Go down this list:
 
-1. Is the show's library folder in `SYNC_INCLUDE` in the compose file? If not, the wrapper can't see it.
-2. Was the folder added with **Keep folders up to date** ticked? Check the **Kept up to date** list on the Lists & files page.
+1. Is the show's library folder in `SYNC_INCLUDE` in the compose file (or on the Settings page)? If not, the wrapper can't see it. (For [Emby Servers](Emby-Servers) shows, check that the Emby mirror has synced on the Sources page.)
+2. Was the folder added with **Keep folders up to date** ticked (or added as a show source)? Check the **Kept up to date** list on the Lists & files page.
 3. Has 4 am passed since the episode arrived? That's when channels pick up new videos. Press **Update videos** on the station to do it now.
 4. Is **days ahead** high? New videos only play on days the keeper adds after the update. With 7 days ahead, that's a week away.
 
@@ -50,7 +50,7 @@ Go down this list:
 Check the `MEDIA_SERVER_API_KEY` in `.env`, and the `MEDIA_SERVER_URL`. If the log says none of the files are below some folder, fix `MEDIA_SERVER_MEDIA_ROOT`. It must be the folder where Emby or Jellyfin sees the same videos.
 
 **You can't read `data/config/tuner/sources.json` (permission denied).**
-The wrapper saves a few files so only root can read them. Read them through the container instead:
+The wrapper saves a few files in `data/config/tuner/` (`sources.json`, `emby.json`, `mediaserver.json`, `sync-token`) so only root can read them (`0600`). Read them through the container instead:
 
 ```bash
 docker exec station-wrapper-43 cat /config/tuner/sources.json

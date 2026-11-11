@@ -2,7 +2,7 @@
 
 This adds a channel that plays your local forecast in the style of the 1990s WeatherStar 4000, the one with the smooth jazz.
 
-FieldStation42's own "web" channels need a full desktop to draw a web page, and the wrapper doesn't have one. So the weather channel works a different way. A separate container opens the weather page in a hidden browser and turns it into a video stream. The wrapper then adds that stream as a channel.
+FieldStation42's own "web" channels render inside its Qt browser, which the server can't encode as a stream for Emby or Jellyfin. So the weather channel works a different way: a separate container opens the weather page in a hidden browser and turns it into a video stream, and the wrapper adds that stream as a channel.
 
 ```mermaid
 graph TD
@@ -65,11 +65,11 @@ curl -s http://192.168.1.20:9798/playlist.m3u
 1. In the dashboard, open **Sources** and click **Add a source**.
 2. Type: **a playlist** (m3u).
 3. Address: `http://192.168.1.20:9798/playlist.m3u`
-4. Mode: **Converted for browsers**.
+4. Mode: **Converted for browsers** (`convert`). Keep it on convert: `ws4channels` sends H.264 High 4:4:4 (`yuv444p`), which hardware decoders on TV boxes can't play without conversion.
 5. First channel number: pick one, like `47`.
 6. Save.
 
-The weather channel joins your lineup. Emby and Jellyfin show it after their next guide refresh. If you use a [remote player](Remote-Player), it gets the channel too, with the same number.
+The weather channel joins your lineup. Emby and Jellyfin show it after their next guide refresh. If you use a [Client Mode Player](Client-Mode-Player) (or [Remote Player](Remote-Player)), it gets the channel too, with the same number.
 
 ## Changing what it shows
 

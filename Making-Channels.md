@@ -28,8 +28,8 @@ A big add runs in the background. The top of the page shows how far along it is.
 
 1. Go to **Stations** and click **New station**.
 2. Give it a name and a channel number, like `Cartoons` on channel `52`.
-3. Lay out the week. Drag on a day to draw a time slot, then click the slot to pick which list plays. For one list all day, draw one slot per day, or use **Start from** to pick a template that does it for you.
-4. Choose how it plays the list: **shuffle** (random) or **series order** (episode 1, 2, 3 and so on).
+3. Lay out the week. Drag on a day to draw a time slot, then click the slot to pick what plays: a **list** you made, a folder inside a list, or **shows** directly from your library (picking a show makes a followed list for that series automatically and plays its episodes in order). If you pick several lists or shows in one slot, each half-hour picks one of them at random and plays its next episode. You can also pick an **Intro card at the start of each hour of this slot** (a folder of short bump clips; see [Block Channels](Block-Channels)). For one list all day, draw one slot per day, or use **Start from** to pick a template that does it for you.
+4. Choose how it plays a single list: **shuffle** (random) or **series order** (episode 1, 2, 3 and so on).
 5. Turn off commercials and mid-show cards if you just want shows back to back.
 6. Save.
 
@@ -69,7 +69,7 @@ It only shows on a TV with a [Client Mode Player](Client-Mode-Player). Emby and 
 
 ## Way 2: a script
 
-The Stations page can't show every FieldStation42 feature. Some, like the [block channels](Block-Channels) with bump cards, need the station's config written directly. A short Python script inside the container can do that.
+If you want to generate many channels at once from code, or use FieldStation42 features the Stations form doesn't cover (like `end_bump` or marathons), a short Python script inside the container can write the station's config directly. (Stations made by a script that only use time slots, multiple lists/subfolders with `random_tags`, and `start_bump` intro cards can still be opened and edited on the Stations page later.)
 
 The wrapper includes a small helper, `console_client`, that talks to FieldStation42 for you. Here's a whole channel in one script. It plays the `Cartoons` list all day, every day:
 
@@ -86,7 +86,7 @@ conf = {"station_conf": {
     "channel_number": 52,
     "network_type": "standard",
     "content_dir": "catalog/by-genre",        # where lists live; "tags" are folder names inside it
-    "off_air_video": "/opt/assets/test-pattern.mp4",
+    "off_air_video": "/opt/assets/off-air.mp4",
     "schedule_increment": 30,                 # shows start on the hour or half hour
     "break_strategy": "end",
     "commercial_free": False,

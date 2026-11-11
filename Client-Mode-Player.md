@@ -117,7 +117,7 @@ The first copy takes a minute or two. Then you should see `client: ready: the pl
 
 ## Screen settings
 
-`FS42_SCREEN` picks good settings for the kind of TV you have. Each one can be changed on its own in `.env`.
+`FS42_SCREEN` picks good settings for the kind of TV you have. Each one can be changed on its own in `.env`, or changed remotely on the **server's Settings page** under **Players** (values set on the server win over `.env` and take effect on the player within a minute, without touching `.env` or restarting the container).
 
 | | `crt` | `hd` | Change it with |
 |---|---|---|---|
@@ -126,14 +126,14 @@ The first copy takes a minute or two. Then you should see `client: ready: the pl
 | Picture scaling | `fast` (light on old PCs) | `high-quality` | `FS42_MPV_PROFILE` |
 | Channels streamed from the server | 1500 kbps, 854x480 | 4000 kbps, 1280x720 | `FS42_STREAM_KBPS` (500 to 4000) |
 
-Most channels play the video files straight from the NAS, at their own quality. Only a few channels come as a stream from the server, mainly the guide channel. The bitrate setting is for those.
+Most channels play the video files straight from the NAS, at their own quality. Channels streamed from the server's tuner—the guide channel and any channel with [Emby Servers](Emby-Servers) videos coming up in the next 48 hours—use the `FS42_STREAM_KBPS` bitrate.
 
 Other settings:
 
 - `FS42_GAMMA` brightens the picture. Try `10` if a CRT looks too dark. It goes from -100 to 100.
 - `FS42_BANNER_SECONDS` is how long the channel number stays up. The default is 8. `FS42_BANNER=off` turns it off.
 
-After changing `.env`, run `sudo docker compose up -d` again.
+After changing `.env` directly, run `sudo docker compose up -d` again.
 
 ## Changing channels
 

@@ -18,35 +18,24 @@ This only works on your own network (or a VPN like Tailscale). It is not made to
 - An ARM PC (arm64, like a Raspberry Pi 4 or 5) works too: the image is built for both. This hasn't been tried on a Pi yet. A Pi 5 decodes H.264 on the CPU, which keeps up at 1080p.
 - The TV hooked to the PC. Any output works: HDMI, VGA, or an adapter to a CRT.
 
-## 1. On the server: turn on client sync
+## 1. On the server: copy the sync token
 
-Make a long random token and put it in the server's `.env` file:
+A player needs the server's **sync token**: a long password that lets it copy the schedule. The server makes one by itself
+the first time it starts, so there's nothing to set up.
 
-```bash
-cd ~/fieldstation42
-echo "FS42_SYNC_TOKEN=$(openssl rand -hex 32)" >> .env
-```
+1. Open the server's dashboard and log in.
+2. Go to **Settings** in the top bar.
+3. Under **Players**, click **Show and copy the token**.
 
-Then pass it to the container. In `docker-compose.yml`, under `environment:` of the wrapper, add:
+You get a line like `FS42_SYNC_TOKEN=...`. Keep it for step 2. If your browser won't copy it, the line is selected:
+press Ctrl+C (⌘C on a Mac).
 
-```yaml
-      FS42_SYNC_TOKEN: ${FS42_SYNC_TOKEN:-}
-```
+The token only lets a player **read** the schedule. It can't change anything. Without it, the server answers `403`.
 
-Restart the server:
-
-```bash
-docker compose up -d
-```
-
-Check that it works. This should print some JSON:
-
-```bash
-T=$(grep ^FS42_SYNC_TOKEN= .env | cut -d= -f2)
-curl -s -H "Authorization: Bearer $T" http://localhost:5004/sync/state
-```
-
-Without the token, the same address answers `403`. The token only lets a player **read** the schedule. It can't change anything.
+**Want your own token instead?** Put `FS42_SYNC_TOKEN=<long random text>` in the server's `.env`, and add
+`FS42_SYNC_TOKEN: ${FS42_SYNC_TOKEN:-}` under `environment:` of the wrapper in `docker-compose.yml`. Yours wins over the one
+the server made. To make the server forget its token and make a new one, delete `config/tuner/sync-token` and restart the
+server. Then every player needs the new one.
 
 ## 2. On the player: the basics
 
@@ -104,7 +93,7 @@ Open `.env` and fill it in:
 | Setting | What to put |
 |---|---|
 | `FS42_SERVER` | The server's address with port 5004, like `http://192.168.1.20:5004` |
-| `FS42_SYNC_TOKEN` | The same token as the server's `.env` |
+| `FS42_SYNC_TOKEN` | The token from step 1 (paste the whole line) |
 | `FS42_SCREEN` | `hd` for a modern TV, `crt` for an old 4:3 TV (see below) |
 | `FS42_DRM_CONNECTOR` | Which output to use, like `HDMI-A-1` or `VGA-1`. Leave it out to use the first one that's plugged in. |
 | `FS42_PLAYER_NAME` | The name the server's Status page shows, like `living-room` |
@@ -184,8 +173,8 @@ If they don't match, both the player's log and the server's Status page say so.
 
 | What you see | What to check |
 |---|---|
-| `the server refused the sync token` | The token in the player's `.env` must match the server's exactly. |
-| `the server has client sync switched off` | The server's container doesn't have `FS42_SYNC_TOKEN`. See step 1. |
+| `the server refused the sync token` | The token in the player's `.env` must match the one on the server's Settings page exactly. |
+| `the server has client sync switched off` | The server couldn't save its token (its `config` folder isn't writable), or it runs a version from before client mode. |
 | `videos in the coming schedule are missing here` | The share isn't mounted at `/mnt/media`, or it's a different folder than the server's. Run `ls /mnt/media` on both. |
 | `time zone ... is not the server's` | Set the same time zone on both (step 2), then restart the player. |
 | Black screen, nothing in the log about mpv | Something else has the screen. Turn off the desktop or X login, then `sudo docker compose restart`. |

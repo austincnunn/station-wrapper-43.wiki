@@ -135,7 +135,7 @@ curl -s http://192.168.1.20:9798/playlist.m3u
 1. In the dashboard, open **Sources** and click **Add a source**.
 2. Type: **a playlist** (m3u).
 3. Address: `http://192.168.1.20:9798/playlist.m3u`
-4. Mode: **Converted for browsers**.
+4. Mode: **Converted for browsers** (`convert`). Keep it on convert: `ws4channels` sends H.264 High 4:4:4 (`yuv444p`), which hardware decoders on TV boxes can't play without conversion.
 5. First channel number: pick one, like `47`.
 6. Save.
 

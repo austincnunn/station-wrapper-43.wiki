@@ -1,6 +1,6 @@
 # YouTube Channel
 
-This adds a channel that is YouTube's TV app. You cast to it from the YouTube app on your phone, the same way you'd cast to a smart TV. Whatever you cast plays on the channel, in Emby or Jellyfin and on a [remote player](Remote-Player).
+This adds a channel that is YouTube's TV app. You cast to it from the YouTube app on your phone, the same way you'd cast to a smart TV. Whatever you cast plays on the channel, in Emby or Jellyfin and on a [Client Mode Player](Client-Mode-Player) (or [Remote Player](Remote-Player)).
 
 It works like the [weather channel](Weather-Channel). A container called **ytcast** runs YouTube's TV page (`youtube.com/tv`) in Firefox on a hidden screen, and records the picture and sound as a video stream. A small streaming server, **MediaMTX**, hands that stream to the wrapper, which adds it as a channel.
 
@@ -82,7 +82,7 @@ curl -sI http://192.168.1.20:8888/youtube/index.m3u8 | head -1
 1. In the dashboard, open **Sources** and click **Add a source**.
 2. Type: **a single stream**.
 3. Address: `http://192.168.1.20:8888/youtube/index.m3u8`
-4. Mode: **Convert**.
+4. Mode: **Relay** (copies ytcast's H.264/AAC stream as is, saving CPU) or **Convert** (re-encodes it).
 5. First channel number: pick one, like `107`.
 6. Click **Test the address** if you like, then save.
 

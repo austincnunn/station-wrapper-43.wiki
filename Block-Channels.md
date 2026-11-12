@@ -2,7 +2,7 @@
 
 A block channel changes what it plays by time of day, like late-night cable. Kids' cartoons in the morning, sitcoms in prime time, weird movies after midnight. Short "bump" cards play as each block starts.
 
-This needs a script. The Stations page can't set bump folders or random picks, so you write the station config yourself. Read [Making Channels](Making-Channels) first, especially the part about scripts.
+You can set a block channel up on the **Stations** page (each time slot can pick several shows or folders inside a list at random, and set **Intro card at the start of each hour of this slot** to a folder of bump clips), or generate it with a script and edit it on the Stations page later. Read [Making Channels](Making-Channels) first.
 
 ## How it's laid out
 
@@ -73,7 +73,7 @@ conf = {"station_conf": {
     "channel_number": 101,
     "network_type": "standard",
     "content_dir": "catalog/by-genre",
-    "off_air_video": "/opt/assets/test-pattern.mp4",
+    "off_air_video": "/opt/assets/off-air.mp4",
     "schedule_increment": 30,
     "break_strategy": "end",
     "commercial_free": False,
@@ -125,6 +125,10 @@ cp night-*.mp4 ~/fieldstation42/data/catalog/by-genre/"Night Owl"/~bumps/night/
 The silent sound track matters. Some players stumble when a video has no audio at all.
 
 ## Changing a block channel later
+
+You can open and edit these channels right on the dashboard's **Stations** page: a slot's show folders appear as *Show C (in Night Owl / Prime Time)* (or use **Shows** in the picker), the bump folder is the slot's **Intro card at the start of each hour of this slot**, and several shows in a slot are picked at random. The first time you save the station on the Stations page, its design is saved in `schedules.json` and managed from the page from then on.
+
+If you prefer to manage the channel by script instead:
 
 - **Adding a show to a block:** make its list and follow its folder. The 4 am catalog update picks it up. Add its list to the right hours in the config too.
 - **Changing hours or templates:** edit the script and save with `c.update(conf)`. Days already scheduled keep the old layout. Run `c.reset_schedule(name)` and then `c.add_day(name)` to start fresh.

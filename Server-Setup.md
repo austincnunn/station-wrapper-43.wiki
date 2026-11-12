@@ -54,89 +54,64 @@ ls /mnt/nas/media
 
 You should see your library folders (`tv`, `movies` and so on).
 
-## 2. Make the install folder
+## 2. Get the compose file
 
-Everything lives in one folder: the compose file, a secrets file, and a `data` folder.
+Everything lives in one folder: the compose file, a small settings file, and a `data` folder.
 
 ```bash
-mkdir -p ~/fieldstation42/data/config ~/fieldstation42/data/catalog
+mkdir -p ~/fieldstation42
 cd ~/fieldstation42
+curl -LO https://raw.githubusercontent.com/austincnunn/station-wrapper-43/main/docker-compose.yml
 ```
 
-`data/` **must be on the PC's own disk.** It holds a SQLite database and thousands of symlinks. SQLite misbehaves on network shares, and most shares can't store symlinks at all.
+You don't edit this file. It works as it is. Your own choices go in the settings file in the next step.
 
-## 3. Write the compose file
+When it starts, Docker makes a `data` folder here. `data/` **must be on the PC's own disk.** It holds a SQLite database and thousands of symlinks. SQLite misbehaves on network shares, and most shares can't store symlinks at all. If it does land on a share, the container stops and its log says why.
 
-Save this as `~/fieldstation42/docker-compose.yml`. Change the lines marked `CHANGE`.
+## 3. Tell it where your videos are
 
-```yaml
-name: fieldstation42
+Settings go in a file called `.env`, next to the compose file. Make it with the three lines most servers need. Change the parts marked `CHANGE`.
 
-services:
-  station-wrapper-43:
-    image: ghcr.io/austincnunn/station-wrapper-43
-    container_name: station-wrapper-43
-    restart: unless-stopped
-    ports:
-      - "4242:4242"   # FieldStation42's console. It has no login, so keep it off the internet.
-      - "5004:5004"   # the dashboard, the player, and the tuner and guide for Emby/Jellyfin
-    volumes:
-      - ./data/config:/config
-      - ./data/catalog:/app/catalog
-      - /mnt/nas/media:/mnt/media:ro       # CHANGE: where your videos are on this PC
-      - /etc/localtime:/etc/localtime:ro   # use this PC's time zone for the schedule
-    tmpfs:
-      - /cache:size=6g,mode=1777           # a RAM disk for reading ahead (see PREFETCH below)
-    environment:
-      # The "pool": one symlink for every video. Only these top-level folders are used.
-      SYNC_ENABLED: "1"
-      SYNC_INCLUDE: tv,movies,music_videos   # CHANGE: your library folder names
-      SYNC_INTERVAL_MINUTES: "60"
-      SYNC_FULL_EVERY_HOURS: "24"
-      SYNC_REBUILD_HOUR: "4"                 # refresh changed channels around 4 am
-      SYNC_REBUILD_WINDOW_HOURS: "2"
-      # Genre folders made from .nfo files
-      FARM_ENABLED: "1"
-      FARM_INTERVAL_MINUTES: "30"
-      # Keeps every channel's schedule topped up
-      KEEPER_INTERVAL_MINUTES: "30"
-      # The dashboard asks for a password (you pick it on the first visit)
-      DASHBOARD_LOGIN: "1"
-      DASHBOARD_EDIT: "1"
-      # Read the next videos from the NAS into RAM, so playback never waits on the network
-      PREFETCH: "1"
-      PREFETCH_RAM: "1"
-      PREFETCH_DIR: /cache
-      PREFETCH_MAX_MB: "5400"
-      # Show names, descriptions and posters for the guide, from Emby or Jellyfin.
-      # Leave the key empty to skip this.
-      MEDIA_SERVER_URL: http://192.168.1.20:8096   # CHANGE: your Emby or Jellyfin address
-      MEDIA_SERVER_API_KEY: ${MEDIA_SERVER_API_KEY:-}
-      MEDIA_SERVER_MEDIA_ROOT: /media             # CHANGE: where Emby/Jellyfin sees the same videos
-    logging:
-      driver: json-file
-      options: { max-size: "20m", max-file: "3" }
+```bash
+cd ~/fieldstation42
+install -m 600 /dev/stdin .env <<'EOF'
+# CHANGE: where your videos are on this PC
+FS42_MEDIA_ROOT=/mnt/nas/media
+# The "pool": one symlink for every video. Only these top-level folders are used.
+SYNC_ENABLED=1
+# CHANGE: your library folder names
+SYNC_INCLUDE=tv,movies,music_videos
+EOF
 ```
 
 A few notes:
 
+- **No `.env` at all also works.** Then the server looks for videos in a `media` folder next to the compose file. That's fine for trying it out.
 - **Inside the container, your videos are always at `/mnt/media`.** Every link the wrapper makes points there. If you add a [remote player](Remote-Player) later, it mounts the share at that same path, so the links work there too.
-- **`SYNC_INCLUDE`** lists the top-level folders to use. Folders not listed are ignored by the dashboard's Files page and by "follow" (more on that in [Making Channels](Making-Channels)).
-- **`MEDIA_SERVER_MEDIA_ROOT`** is where Emby or Jellyfin sees the share. If Emby's library points at `/media/tv/...`, put `/media`. The wrapper uses it to match a video to Emby's info about it.
-- If the PC doesn't have 6 GB of spare RAM, make the `/cache` size and `PREFETCH_MAX_MB` smaller, or turn `PREFETCH` off.
+- **`SYNC_INCLUDE`** lists the top-level folders to use. Folders not listed are ignored by the dashboard's Files page and by "follow" (more on that in [Making Channels](Making-Channels)). You can change it later on the dashboard's **Settings** page too.
+- **RAM.** The server reads the next videos into a 6 GB RAM disk, so playback never waits on the network. If the PC doesn't have 6 GB to spare, add `PREFETCH_CACHE_SIZE=2g` and `PREFETCH_MAX_MB=1800` to `.env`, or turn it off with `PREFETCH=0`.
+- **Port 4242** is FieldStation42's own console. It has no login, so it only answers on the server itself. You don't need it for these guides. `FS42_CONSOLE_BIND=0.0.0.0` in `.env` opens it to your home network. Never open it to the internet.
+- Every other setting is listed in the repo's [.env.example](https://github.com/austincnunn/station-wrapper-43/blob/main/.env.example). None of them is required.
 
 ## 4. Add the Emby or Jellyfin key (optional)
 
 The key lets the guide show real show names, descriptions and posters.
 
 1. In Emby: **Settings → Advanced → API Keys → New API Key**. Name it `fieldstation42`. (In Jellyfin: **Dashboard → API Keys**.)
-2. Save it in `.env` next to the compose file, readable only by you:
+2. Add three lines to `.env`. Change the parts marked `CHANGE`.
 
 ```bash
 cd ~/fieldstation42
-printf 'MEDIA_SERVER_API_KEY=%s\n' '<paste the key>' > .env
-chmod 600 .env
+cat >> .env <<'EOF'
+# CHANGE: your Emby or Jellyfin address
+MEDIA_SERVER_URL=http://192.168.1.20:8096
+MEDIA_SERVER_API_KEY=<paste the key>
+# CHANGE: where Emby/Jellyfin sees the same videos
+MEDIA_SERVER_MEDIA_ROOT=/media
+EOF
 ```
+
+**`MEDIA_SERVER_MEDIA_ROOT`** is where Emby or Jellyfin sees the share. If Emby's library points at `/media/tv/...`, put `/media`. The wrapper uses it to match a video to Emby's info about it.
 
 Docker Compose reads `.env` by itself. Keep this file out of any git repo.
 
@@ -144,12 +119,15 @@ Docker Compose reads `.env` by itself. Keep this file out of any git repo.
 
 ```bash
 cd ~/fieldstation42
-docker compose pull
 docker compose up -d
 docker logs -f station-wrapper-43
 ```
 
-Press Ctrl+C to stop watching the log. The container keeps running.
+The first start downloads the image, so it takes a minute. Press Ctrl+C to stop watching the log. The container keeps running.
+
+After you change `.env`, run `docker compose up -d` again.
+
+> **Set up before November 2026 with a compose file you wrote by hand from this page?** It keeps working. There is nothing you have to change.
 
 ## 6. Set the dashboard password
 
@@ -200,7 +178,7 @@ You don't need to manage these. It helps to know they exist when you read the lo
 ```
 ~/fieldstation42/
 ├── docker-compose.yml
-├── .env                    the Emby/Jellyfin key (keep it private)
+├── .env                    your settings and the Emby/Jellyfin key (keep it private)
 └── data/
     ├── config/             mounted at /config
     │   ├── confs/*.json          one FieldStation42 config per channel

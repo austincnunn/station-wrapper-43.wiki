@@ -22,15 +22,27 @@ You need two things:
 
 1. Open WeatherStar in a browser.
 2. Type your town or ZIP code and turn on the screens you want (hourly, radar, extended forecast and so on).
-3. Copy the **permalink**. It's the long link that saves all your choices.
+3. Open the **Share** tab below the weather display and click **Copy permalink**. The permalink is the long link that saves all your choices.
+4. Turn on **kiosk mode** in the link. Paste it somewhere you can edit it, find `kiosk=false` and change it to `kiosk=true`:
+
+   ```
+   ...&radar=true&future-radar=true&kiosk=true&stickyKiosk=false&...
+   ```
+
+   If your link has no `kiosk=` in it, add `&kiosk=true` to the end instead.
+
+Kiosk mode hides the location box, the tabs and the settings, so the forecast fills the whole picture. Without it the capture can end up showing the page's controls as well.
+
+To check your link, open it in a browser. You should see only the weather display. Press `Ctrl-K` to get the controls back.
 
 Use the page's address on your own network, not one behind a login. The capture can't log in.
 
 ## 2. Add ws4channels to the compose file
 
-Add this under `services:` in `~/fieldstation42/docker-compose.yml`, next to the wrapper:
+Don't edit `docker-compose.yml` itself. Save this as a second file beside it, `~/fieldstation42/docker-compose.override.yml`. Docker Compose reads both files together, and the wrapper's own file stays as you downloaded it.
 
 ```yaml
+services:
   ws4channels:
     image: ghcr.io/rice9797/ws4channels:latest
     container_name: ws4channels
@@ -44,8 +56,10 @@ Add this under `services:` in `~/fieldstation42/docker-compose.yml`, next to the
       WS4KP_HOST: "192.168.1.10"     # CHANGE: where WeatherStar runs
       WS4KP_PORT: "8080"             # CHANGE: its port
       VIEW_MODE: standard
-      PERMALINK_URL: "<paste your permalink here>"
+      PERMALINK_URL: "<paste your permalink here, with kiosk=true>"
 ```
+
+(Did you write the wrapper's compose file by hand from an older version of these guides? Then you can add the `ws4channels:` part under `services:` there instead.)
 
 Start it:
 
@@ -73,4 +87,4 @@ The weather channel joins your lineup. Emby and Jellyfin show it after their nex
 
 ## Changing what it shows
 
-Set up the screens you want on the WeatherStar page, copy the new permalink, and paste it into `PERMALINK_URL`. Then run `docker compose up -d` again.
+Set up the screens you want on the WeatherStar page, copy the new permalink, change `kiosk=false` to `kiosk=true` in it again, and paste it into `PERMALINK_URL`. Then run `docker compose up -d` again.

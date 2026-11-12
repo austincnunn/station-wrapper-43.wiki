@@ -47,7 +47,7 @@ from a server lose theirs. If a server can't be reached, its placeholders stay u
 Jellyfin has nothing like Emby Connect, so you add each Jellyfin server by its address. You can add an Emby server the
 same way: one that isn't on Emby Connect, or one on your own network you'd rather reach directly.
 
-1. On the **Sources** page, in **Emby and Jellyfin servers**, find the row that starts with a **Emby / Jellyfin** choice.
+1. On the **Sources** page, in **Emby and Jellyfin servers**, find the row that starts with an **Emby / Jellyfin** choice.
 2. Pick **Emby** or **Jellyfin**.
 3. Type the server's address, like `http://192.168.1.20:8096`.
 4. Type a user name on that server and its password. Press **Add a server by its address**.

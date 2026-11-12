@@ -34,6 +34,7 @@ Answer `server` to the first question. It then asks where your videos are, shows
 - installs Docker, if the PC doesn't have it
 - mounts your NAS share read-only, now and at every boot (it asks for the share's name, user and password)
 - makes the folder `~/station-wrapper-43`, downloads the compose file into it, writes `.env` and starts the server
+- on an ordinary PC (not a Raspberry Pi), asks whether you want the [Weather Channel](Weather-Channel) and for your ZIP code, and switches it on for you
 - asks whether to **install new versions by itself**, daily or weekly
 
 When it says `Done`, add the `SYNC_` lines from step 3 to `~/station-wrapper-43/.env` (and the key from step 4, if you want it), run `docker compose up -d` in that folder, and carry on from step 6. These guides call the folder `~/fieldstation42`: use `~/station-wrapper-43` instead, or give the installer your own name when it asks.

@@ -2,7 +2,7 @@
 
 **Guides**
 1. [Server Setup](Server-Setup)
-2. [Making Channels](Making-Channels)
+2. [Making Channels](Making-Channels) (or [let an AI agent do it](Agent-Prompt))
 3. [Client Mode Player](Client-Mode-Player) (the easy way to a TV)
 
 **The manual way to a TV**

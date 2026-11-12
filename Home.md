@@ -57,6 +57,7 @@ The older, manual way to a TV: [Remote Player](Remote-Player) and [Syncing a Rem
 
 Extras:
 
+- [Let an AI Agent Build Your Channels](Agent-Prompt): a prompt to paste into Claude Code or a similar agent. It plans a lineup from your library and builds it after you say yes.
 - [Block Channels](Block-Channels): channels that change shows by time of day, with little "bump" cards between them.
 - [Weather Channel](Weather-Channel): a retro WeatherStar 4000 channel.
 - [YouTube Channel](YouTube-Channel): YouTube's TV app as a channel you cast to from your phone.

@@ -2,6 +2,8 @@
 
 Your server is running and Emby or Jellyfin can see the tuner. Now it needs channels. This page shows two ways to make them: with the dashboard, or with a short script. It also explains how new episodes get onto a channel by themselves.
 
+Would you rather not do it by hand? [Let an AI agent build your channels](Agent-Prompt) has a prompt you can paste into Claude Code or a similar agent.
+
 ## A few words first
 
 - **Pool**: one symlink for every video in your library. The wrapper keeps it up to date. You don't touch it.

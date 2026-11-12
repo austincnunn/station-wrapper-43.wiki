@@ -34,6 +34,7 @@ Answer `server` to the first question. It then asks where your videos are, shows
 - installs Docker, if the PC doesn't have it
 - mounts your NAS share read-only, now and at every boot (it asks for the share's name, user and password)
 - makes the folder `~/station-wrapper-43`, downloads the compose file into it, writes `.env` and starts the server
+- asks whether your shows and movies come from an **Emby or Jellyfin server** you already have ([Emby and Jellyfin Servers](Emby-Servers)). If all of them do, it skips the questions about a videos folder and a NAS share: they are streamed from that server, so there is nothing to mount. When it's done, it tells you where on the dashboard to sign in to that server.
 - on an ordinary PC (not a Raspberry Pi), asks whether you want the [Weather Channel](Weather-Channel) and for your ZIP code, and switches it on for you
 - asks whether to **install new versions by itself**, daily or weekly
 

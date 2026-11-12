@@ -26,6 +26,8 @@ second. Nothing is read from Emby while nobody is watching.
 
 ## Setting it up
 
+Starting a new server whose videos all come from Emby or Jellyfin? The installer on the [Server Setup](Server-Setup) page asks about that and skips mounting a media share. Then carry on here.
+
 1. Open the **Sources** page (`http://tv-server.local:5004/iptv.html`) and scroll to **Emby and Jellyfin servers**.
 2. For Emby, sign in with your **Emby Connect** name (or email) and password. The password is only sent to Emby Connect. It is
    never saved. The wrapper keeps the tokens Emby gives it in `config/tuner/emby.json`, which only its owner can read.
@@ -67,7 +69,7 @@ server's tuner, like the guide channel. A channel that mixes your media and Emby
 
 ## Good to know
 
-- The `Emby` folder shows up on the Files page only when the media pool is on (it is by default).
+- The `Emby` folder shows up on the Files page when the media pool is on (`SYNC_ENABLED=1`, as in [Server Setup](Server-Setup) step 3), or when the server has no videos of its own at all.
 - Subtitles from Emby or Jellyfin aren't on these channels yet.
 - **Sign out** forgets the tokens but keeps the placeholders, so your lists still work after you sign in again.
 - A friend's server that only has an internet address must be reachable from your server. If it isn't, the Sources page

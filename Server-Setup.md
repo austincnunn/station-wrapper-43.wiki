@@ -21,6 +21,27 @@ The wrapper doesn't care how your folders are named. These examples use a share 
 └── music_videos/
 ```
 
+## The quick way: the installer
+
+One line does steps 1, 2 and 5 below for you, and the first line of step 3:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/austincnunn/station-wrapper-43/main/install.sh | bash
+```
+
+Answer `server` to the first question. It then asks where your videos are, shows what it is about to do, and waits for a `y`. After that it:
+
+- installs Docker, if the PC doesn't have it
+- mounts your NAS share read-only, now and at every boot (it asks for the share's name, user and password)
+- makes the folder `~/station-wrapper-43`, downloads the compose file into it, writes `.env` and starts the server
+- asks whether to **install new versions by itself**, daily or weekly
+
+When it says `Done`, add the `SYNC_` lines from step 3 to `~/station-wrapper-43/.env` (and the key from step 4, if you want it), run `docker compose up -d` in that folder, and carry on from step 6. These guides call the folder `~/fieldstation42`: use `~/station-wrapper-43` instead, or give the installer your own name when it asks.
+
+It is safe to run again. Run it again to change an answer, like switching the updates off. The repo's [reference](https://github.com/austincnunn/station-wrapper-43/blob/main/docs/REFERENCE.md#the-installer) lists everything it changes on the PC and how to run it without questions.
+
+Would you rather do each step by hand? Start here.
+
 ## 1. Mount your videos (read-only)
 
 Skip this step if the videos are already on this PC.
@@ -199,5 +220,7 @@ cd ~/fieldstation42
 docker compose pull
 docker compose up -d
 ```
+
+If you used the installer and answered `daily` or `weekly`, this happens by itself at 04:30. `sudo systemctl start fs42-update` does it now. To switch it on or off later, run the installer again.
 
 Your channels and schedules are in `data/`, so they survive updates. To keep a safe copy, see [Backups](Backups).

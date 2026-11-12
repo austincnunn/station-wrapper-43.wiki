@@ -37,6 +37,28 @@ The token only lets a player **read** the schedule. It can't change anything. Wi
 the server made. To make the server forget its token and make a new one, delete `config/tuner/sync-token` and restart the
 server. Then every player needs the new one.
 
+## The quick way: the installer
+
+With the token from step 1 to hand, one line on the player does the rest of this page (Docker, the media share, the two files and the start):
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/austincnunn/station-wrapper-43/main/install.sh | bash
+```
+
+Answer `client` to the first question. It asks for the server's address, the token, the kind of screen and the media share, shows what it is about to do, and waits for a `y`. Then it:
+
+- installs Docker, if the PC doesn't have it
+- mounts the media share read-only at `/mnt/media`, now and at every boot
+- makes `~/fs42-player`, downloads the compose file, writes `.env` and starts the player
+- checks that the server takes the token, and tells you if a desktop is in the way of the screen
+- asks whether to **install new versions by itself**, daily or weekly. Give the same answer on the server, so the two stay on the same version.
+
+Two things it leaves to you: the **time zone** (the first command of step 2), and `FS42_DRM_CONNECTOR` in `~/fs42-player/.env` if the picture comes out of the wrong output (step 4).
+
+It is safe to run again. The repo's [reference](https://github.com/austincnunn/station-wrapper-43/blob/main/docs/REFERENCE.md#the-installer) lists everything it changes on the PC.
+
+Would you rather do each step by hand? Carry on here.
+
 ## 2. On the player: the basics
 
 Set the **same time zone** as the server. If they differ, every show starts at the wrong time.
@@ -168,6 +190,8 @@ sudo docker compose up -d
 ```
 
 If they don't match, both the player's log and the server's Status page say so.
+
+If you used the installer and answered `daily` or `weekly` on both the server and the player, each updates by itself at 04:30 (a player that was switched off does it when it is next switched on). `sudo systemctl start fs42-update` does it now.
 
 ## When it doesn't work
 

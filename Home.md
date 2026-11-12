@@ -53,6 +53,8 @@ Start at the top and work down. Each page says what you need before you start.
 2. [Making Channels](Making-Channels): build channels from the dashboard or with a script, and keep new episodes coming.
 3. [Client Mode Player](Client-Mode-Player): set up a second PC that plays your channels on a TV.
 
+In a hurry? On Linux, one line installs a server or a player and asks you what it needs: `curl -fsSL https://raw.githubusercontent.com/austincnunn/station-wrapper-43/main/install.sh | bash`. Server Setup and Client Mode Player say what it does and what is left for you.
+
 The older, manual way to a TV: [Remote Player](Remote-Player) and [Syncing a Remote Player](Syncing-a-Remote-Player).
 
 Extras:

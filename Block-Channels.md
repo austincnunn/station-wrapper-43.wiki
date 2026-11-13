@@ -25,7 +25,7 @@ catalog/by-genre/Night Owl/
 
 Why a list per show? FieldStation42 can pick a **show** at random first, then that show's next episode. A show with 800 episodes then gets the same airtime as one with 20. Without it, the big show would take over the block.
 
-You can build these folders on the **Lists & files** page. Make one list per show, named like `Night Owl/Prime Time/Show C`, and add the show's folder to it with **Keep folders up to date** ticked. New episodes then join the block by themselves.
+You can build these folders on **Settings → Lists & files**. Make one list per show, named like `Night Owl/Prime Time/Show C`, and add the show's folder to it with **Keep folders up to date** ticked. New episodes then join the block by themselves.
 
 ## The station config
 

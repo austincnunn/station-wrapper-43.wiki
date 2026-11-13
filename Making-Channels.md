@@ -18,13 +18,15 @@ This is the easy way, and it covers most channels.
 
 ### Make a list
 
-1. Open the dashboard (`http://192.168.1.20:5004`) and go to **Lists & files**.
+1. Open the dashboard (`http://192.168.1.20:5004`) and go to **Settings**, then the **Lists & files** tab.
 2. Create a list. Name it after the channel, for example `Cartoons`.
 3. On the left, find the shows you want. Tick their folders.
 4. Leave **Keep folders up to date** ticked. This "follows" the folders, so new episodes join the list later.
 5. Click **Add to a list** and pick your list.
 
-A big add runs in the background. The top of the page shows how far along it is.
+A big add runs in the background. A progress bar under your media shows how far along it is.
+
+![Settings, the Lists & files tab: your media on the left, your lists on the right](images/files.png)
 
 ### Make the station
 
@@ -33,11 +35,17 @@ A big add runs in the background. The top of the page shows how far along it is.
 3. Lay out the week. Drag on a day to draw a time slot, then click the slot to pick what plays: a **list** you made, a folder inside a list, or **shows** directly from your library (picking a show makes a followed list for that series automatically and plays its episodes in order). If you pick several lists or shows in one slot, each half-hour picks one of them at random and plays its next episode. You can also pick an **Intro card at the start of each hour of this slot** (a folder of short bump clips; see [Block Channels](Block-Channels)). For one list all day, draw one slot per day, or use **Start from** to pick a template that does it for you.
 4. Choose how it plays a single list: **shuffle** (random) or **series order** (episode 1, 2, 3 and so on).
 5. Turn off commercials and mid-show cards if you just want shows back to back.
-6. Save.
+6. Press **Save and build**. (**Save** alone only keeps your choices.)
 
-Saving builds the catalog and the first days of the schedule. The channel shows up on the dashboard about 8 seconds later. Emby and Jellyfin pick it up the next time they refresh the guide.
+![The station editor: a week on the calendar, a slot chosen, and the browser for what plays in it](images/calendar.png)
+
+Building makes the catalog and the first days of the schedule, with a progress bar while it works. The channel shows up on the dashboard about 8 seconds later. Emby and Jellyfin pick it up the next time they refresh the guide.
+
+![A station being built: the bar on its card says how far it is](images/building.png)
 
 If you just want something on the air fast, an empty Stations page has a **Make me a channel now** button.
+
+![The Stations page: a card for each channel](images/stations.png)
 
 ### Keep it on the air
 

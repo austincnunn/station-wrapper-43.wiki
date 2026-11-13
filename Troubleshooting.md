@@ -16,7 +16,9 @@ Look for one part of it by its name, for example the pool or the keeper:
 docker logs station-wrapper-43 2>&1 | grep -i keeper | tail
 ```
 
-The dashboard's **Status** page lists warnings, each with a button to the page that fixes it.
+The dashboard's **Settings → Status** tab lists warnings, each with a button to the page that fixes it.
+
+![Settings, the Status tab: checks first, then every station and the system](images/status.png)
 
 ## The server
 
@@ -41,8 +43,8 @@ A loop station only plays videos sitting directly in its folder, not in subfolde
 **New episodes never show up.**
 Go down this list:
 
-1. Is the show's library folder in `SYNC_INCLUDE` in the compose file (or on the Settings page)? If not, the wrapper can't see it. (For [Emby Servers](Emby-Servers) shows, check that the Emby mirror has synced on the Sources page.)
-2. Was the folder added with **Keep folders up to date** ticked (or added as a show source)? Check the **Kept up to date** list on the Lists & files page.
+1. Is the show's library folder in `SYNC_INCLUDE` in the compose file (or under **Settings → General → Advanced**)? If not, the wrapper can't see it. (For [Emby Servers](Emby-Servers) shows, check on **Settings → Sources** that the server has been scanned.)
+2. Was the folder added with **Keep folders up to date** ticked (or added as a show source)? Check the **Kept up to date** list on **Settings → Lists & files**.
 3. Has 4 am passed since the episode arrived? That's when channels pick up new videos. Press **Update videos** on the station to do it now.
 4. Is **days ahead** high? New videos only play on days the keeper adds after the update. With 7 days ahead, that's a week away.
 

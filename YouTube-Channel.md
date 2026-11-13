@@ -9,7 +9,7 @@ graph TD
   phone[Phone: YouTube app, Cast]
   ytcast[ytcast: YouTube TV app in Firefox, recorded]
   mediamtx[MediaMTX: serves the stream]
-  wrapper[Station Wrapper 43: Sources page]
+  wrapper[Station Wrapper 43: Sources tab]
   emby[Emby or Jellyfin]
   phone --> ytcast --> mediamtx --> wrapper --> emby
 ```
@@ -79,12 +79,12 @@ curl -sI http://192.168.1.20:8888/youtube/index.m3u8 | head -1
 
 ## 3. Add it as a channel
 
-1. In the dashboard, open **Sources** and click **Add a source**.
+1. In the dashboard, open **Settings → Sources** and scroll down to the **Add a source** form.
 2. Type: **a single stream**.
 3. Address: `http://192.168.1.20:8888/youtube/index.m3u8`
 4. Mode: **Relay** (copies ytcast's H.264/AAC stream as is, saving CPU) or **Convert** (re-encodes it).
 5. First channel number: pick one, like `107`.
-6. Click **Test the address** if you like, then save.
+6. Click **Test the address** if you like, then press **Add it**.
 
 Tune to the channel. You should see YouTube's welcome screen: *Watch the latest videos, just for you*.
 

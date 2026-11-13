@@ -111,7 +111,7 @@ A few notes:
 
 - **No `.env` at all also works.** Then the server looks for videos in a `media` folder next to the compose file. That's fine for trying it out.
 - **Inside the container, your videos are always at `/mnt/media`.** Every link the wrapper makes points there. If you add a [remote player](Remote-Player) later, it mounts the share at that same path, so the links work there too.
-- **`SYNC_INCLUDE`** lists the top-level folders to use. Folders not listed are ignored by the dashboard's Files page and by "follow" (more on that in [Making Channels](Making-Channels)). You can change it later on the dashboard's **Settings** page too.
+- **`SYNC_INCLUDE`** lists the top-level folders to use. Folders not listed are ignored by the dashboard's Lists & files tab and by "follow" (more on that in [Making Channels](Making-Channels)). You can change it later on the dashboard too, under **Settings → General → Advanced**.
 - **RAM.** The server reads the next videos into a 6 GB RAM disk, so playback never waits on the network. If the PC doesn't have 6 GB to spare, add `PREFETCH_CACHE_SIZE=2g` and `PREFETCH_MAX_MB=1800` to `.env`, or turn it off with `PREFETCH=0`.
 - **Port 4242** is FieldStation42's own console. It has no login, so it only answers on the server itself. You don't need it for these guides. `FS42_CONSOLE_BIND=0.0.0.0` in `.env` opens it to your home network. Never open it to the internet.
 - Every other setting is listed in the repo's [.env.example](https://github.com/austincnunn/station-wrapper-43/blob/main/.env.example). None of them is required.
@@ -156,9 +156,11 @@ After you change `.env`, run `docker compose up -d` again.
 
 Open `http://192.168.1.20:5004` in a browser. The first visit asks you to choose a password. After that, the management pages need it.
 
+![The dashboard on its first start: the Getting started card, the guide channel and the test pattern](images/dashboard-first-run.png)
+
 ## 7. Wait for the first pool scan
 
-The first time it starts, the wrapper makes one symlink for every video in your `SYNC_INCLUDE` folders. This is called the **pool**. With a big library over a network share, it can take a while. The Files page and "follow" need it to finish first.
+The first time it starts, the wrapper makes one symlink for every video in your `SYNC_INCLUDE` folders. This is called the **pool**. With a big library over a network share, it can take a while. The Lists & files tab and "follow" need it to finish first.
 
 Watch for it in the log:
 
@@ -184,9 +186,11 @@ There are no channels yet. Make some on the next page: [Making Channels](Making-
 
 ## Changing settings from the dashboard
 
-Most of the `environment:` settings in `docker-compose.yml` can also be changed on the dashboard's **Settings** page (in the top bar): the pool sync (`SYNC_*`), the farm (`FARM_*`), followed folders (`FOLLOW_*`), the library scan, the schedule keeper's timing, prefetch (`PREFETCH_*`), and the media server address and path (`MEDIA_SERVER_URL`, `MEDIA_SERVER_MEDIA_ROOT`).
+![Settings, the General tab: this machine, and the compose file's settings folded under Advanced](images/settings.png)
 
-Values you save on the Settings page are stored in `data/config/settings.json` and win over the compose file. Only the service that uses the changed setting is restarted. You can also configure [Client Mode Player](Client-Mode-Player) PCs and copy the server's sync token from the **Players** card on the same page.
+Most of the `environment:` settings in `docker-compose.yml` can also be changed on the dashboard's **Settings** page (in the top bar), on the **General** tab under **Advanced**: the pool sync (`SYNC_*`), the farm (`FARM_*`), followed folders (`FOLLOW_*`), the library scan, the schedule keeper's timing, prefetch (`PREFETCH_*`), and the media server address and path (`MEDIA_SERVER_URL`, `MEDIA_SERVER_MEDIA_ROOT`).
+
+Values you save there are stored in `data/config/settings.json` and win over the compose file. Only the service that uses the changed setting is restarted. You can also configure [Client Mode Player](Client-Mode-Player) PCs and copy the server's sync token from the **Players** tab of the same page.
 
 The container's role (`FS42_ROLE`), login switches (`DASHBOARD_LOGIN`, `DASHBOARD_EDIT`), folder paths and secrets (`MEDIA_SERVER_API_KEY`, `FS42_SYNC_TOKEN`) stay in `docker-compose.yml` and `.env`.
 
@@ -238,7 +242,7 @@ You don't need to manage these. It helps to know they exist when you read the lo
     │   ├── confs/*.json          one FieldStation42 config per channel
     │   ├── runtime/fs42_fluid.db the schedule and catalog database
     │   ├── tuner/config.json     tuner encoding and stream settings
-    │   ├── tuner/sources.json    the Sources page (live streams, 0600)
+    │   ├── tuner/sources.json    the Sources tab (live streams, 0600)
     │   ├── tuner/emby.json       Emby Connect tokens and chosen libraries (0600)
     │   ├── tuner/sync-token      the token client-mode players use (0600)
     │   ├── follows.json          followed folders

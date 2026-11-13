@@ -5,7 +5,7 @@ This is the easy way to put your channels on a TV. The player PC runs the **same
 - It copies the server's schedule, station list and catalog about once a minute. Only the parts that changed are sent.
 - It plays the channels on the screen plugged into the PC. mpv draws straight to the screen, so there is no desktop to set up.
 - It shows the channel number in the top left corner when you change channels.
-- It tells the server how it's doing. The server's **Status** page lists it under **Players**.
+- It tells the server how it's doing. The server's **Settings → Status** tab lists it under **Players**.
 
 The older way, with a hand-built FieldStation42 install and an hourly copy over SSH, is still on the [Remote Player](Remote-Player) and [Syncing a Remote Player](Syncing-a-Remote-Player) pages. You don't need it if you use this page.
 
@@ -25,7 +25,9 @@ the first time it starts, so there's nothing to set up.
 
 1. Open the server's dashboard and log in.
 2. Go to **Settings** in the top bar.
-3. Under **Players**, click **Show and copy the token**.
+3. Open the **Players** tab and click **Show and copy the token**.
+
+![Settings, the Players tab: the sync token for a player PC](images/players.png)
 
 You get a line like `FS42_SYNC_TOKEN=...`. Keep it for step 2. If your browser won't copy it, the line is selected:
 press Ctrl+C (⌘C on a Mac).
@@ -118,7 +120,7 @@ Open `.env` and fill it in:
 | `FS42_SYNC_TOKEN` | The token from step 1 (paste the whole line) |
 | `FS42_SCREEN` | `hd` for a modern TV, `crt` for an old 4:3 TV (see below) |
 | `FS42_DRM_CONNECTOR` | Which output to use, like `HDMI-A-1` or `VGA-1`. Leave it out to use the first one that's plugged in. |
-| `FS42_PLAYER_NAME` | The name the server's Status page shows, like `living-room` |
+| `FS42_PLAYER_NAME` | The name the server's Status tab shows, like `living-room` |
 
 To list the outputs your PC has, and which ones have a screen:
 
@@ -139,7 +141,7 @@ The first copy takes a minute or two. Then you should see `client: ready: the pl
 
 ## Screen settings
 
-`FS42_SCREEN` picks good settings for the kind of TV you have. Each one can be changed on its own in `.env`, or changed remotely on the **server's Settings page** under **Players** (values set on the server win over `.env` and take effect on the player within a minute, without touching `.env` or restarting the container).
+`FS42_SCREEN` picks good settings for the kind of TV you have. Each one can be changed on its own in `.env`, or changed remotely on the server's **Settings → Players** tab (values set on the server win over `.env` and take effect on the player within a minute, without touching `.env` or restarting the container).
 
 | | `crt` | `hd` | Change it with |
 |---|---|---|---|
@@ -189,7 +191,7 @@ sudo docker compose pull
 sudo docker compose up -d
 ```
 
-If they don't match, both the player's log and the server's Status page say so.
+If they don't match, both the player's log and the server's Status tab say so.
 
 If you used the installer and answered `daily` or `weekly` on both the server and the player, each updates by itself at 04:30 (a player that was switched off does it when it is next switched on). `sudo systemctl start fs42-update` does it now.
 
@@ -197,7 +199,7 @@ If you used the installer and answered `daily` or `weekly` on both the server an
 
 | What you see | What to check |
 |---|---|
-| `the server refused the sync token` | The token in the player's `.env` must match the one on the server's Settings page exactly. |
+| `the server refused the sync token` | The token in the player's `.env` must match the one the server's **Settings → Players** tab shows, exactly. |
 | `the server has client sync switched off` | The server couldn't save its token (its `config` folder isn't writable), or it runs a version from before client mode. |
 | `videos in the coming schedule are missing here` | The share isn't mounted at `/mnt/media`, or it's a different folder than the server's. Run `ls /mnt/media` on both. |
 | `time zone ... is not the server's` | Set the same time zone on both (step 2), then restart the player. |

@@ -7,7 +7,7 @@ Your server is running. Now it needs channels. You can make them by hand ([Makin
 1. Look at your videos and the channels you already have.
 2. Show you a plan: which channels, what plays when.
 3. **Wait for you to say yes.** Nothing changes before that.
-4. Build the channels through the dashboard, the same way you would on the **Stations** and **Lists & files** pages.
+4. Build the channels through the dashboard, the same way you would on the **Stations** page and on **Settings → Lists & files**.
 5. Check each channel and tell you what it made.
 
 Your videos are never touched. Everything the agent makes is links and settings.

@@ -239,7 +239,7 @@ Every hour, `fs42-sync` does this:
 
 The player and the server don't handle everything the same way. `fs42-streams` fixes up the copied configs, on the player only:
 
-- **Live stream channels.** Each channel on the server's **Sources** page (a weather channel, a camera, an IPTV playlist) becomes a FieldStation42 "streaming" station on the player, with the same number and name as in Emby. Remove a source on the server, and its station goes away here at the next sync. The player opens these streams itself, so it must be able to reach them on the network.
+- **Live stream channels.** Each channel on the server's **Settings → Sources** tab (a weather channel, a camera, an IPTV playlist) becomes a FieldStation42 "streaming" station on the player, with the same number and name as in Emby. Remove a source on the server, and its station goes away here at the next sync. The player opens these streams itself, so it must be able to reach them on the network.
 - **The guide channel.** FieldStation42's own guide is plain. The server's guide shows show names and posters. So the player plays the server's guide channel as a stream from the server's tuner (`TUNER/auto/v<number>`). A guide set to **Standard (4:3)** on the server is cropped to fill a 4:3 TV. A widescreen guide is shown whole.
 - **Panscan.** Every other station gets your `PANSCAN` setting, unless its config already has its own. This has to go in each station's config, because FieldStation42 resets mpv's panscan for every video. Putting it in `mpv.conf` doesn't stick.
 

@@ -2,6 +2,8 @@
 
 This wiki shows how to turn a pile of TV shows and movies into your own cable TV network. Channels have schedules. Shows start on the hour. A guide tells you what's on. You can watch it in Emby or Jellyfin, or on a real TV in another room.
 
+![The dashboard: every channel, what is on now, and a picture of it](images/dashboard.png)
+
 It is built on two projects:
 
 - **[FieldStation42](https://github.com/shane-mason/FieldStation42)** makes the schedules and plays them like a TV station.

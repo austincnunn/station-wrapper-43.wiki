@@ -41,13 +41,15 @@ Two more containers start. The first time takes a few minutes, because Docker do
 
 > **Switched it on before 13 November 2026?** The line was `WEATHER_CHANNEL=1` then, and your compose file still goes by it: nothing to do. If you download the compose file again, add `COMPOSE_PROFILES=weather` as well, or the two containers stop coming up (the server's log tells you).
 
-A channel called **Weather** joins your lineup. It gets channel 3, or the next free number if 3 is taken. You can see it on the dashboard's **Sources** page.
+A channel called **Weather** joins your lineup. It gets channel 3, or the next free number if 3 is taken. You can see it on **Settings → Sources**.
 
 ### 2. Type your ZIP code
 
-1. Open the dashboard (`http://192.168.1.20:5004`) and go to **Settings**.
-2. Find **Weather channel**.
+1. Open the dashboard (`http://192.168.1.20:5004`) and go to **Settings**, then the **Sources** tab.
+2. Find the **Weather channel** box.
 3. Type a ZIP code, or a town like `Orlando, FL`. Save.
+
+![The Weather channel box on the Sources tab of Settings](images/weather.png)
 
 The channel shows your forecast within a minute or two. Nothing restarts. Until you set a place, the channel shows a card telling you where to set one.
 
@@ -61,8 +63,8 @@ Emby and Jellyfin show the new channel after their next guide refresh. If you us
 
 - **It always runs.** The hidden browser draws the forecast all day, even when nobody is watching. It uses about half a CPU core and 500 MB of memory.
 - **Anyone on your network can read the place.** The page the hidden browser opens has no login, so anyone who can reach port 5004 can see the ZIP code you typed. Don't put the server on the internet.
-- **To change its number or name**, use the **Sources** page.
-- **To remove it**, delete the Weather source on the **Sources** page. Then take `COMPOSE_PROFILES=weather` out of `.env` and remove the two containers:
+- **To change its number or name**, use **Settings → Sources**.
+- **To remove it**, delete the Weather source on **Settings → Sources**. Then take `COMPOSE_PROFILES=weather` out of `.env` and remove the two containers:
 
   ```bash
   docker rm -f station-wrapper-43-ws4channels station-wrapper-43-ws4kp
@@ -134,12 +136,12 @@ curl -s http://192.168.1.20:9798/playlist.m3u
 
 ### 3. Add it as a channel
 
-1. In the dashboard, open **Sources** and click **Add a source**.
+1. In the dashboard, open **Settings → Sources** and scroll down to the **Add a source** form.
 2. Type: **a playlist** (m3u).
 3. Address: `http://192.168.1.20:9798/playlist.m3u`
 4. Mode: **Converted for browsers** (`convert`). Keep it on convert: `ws4channels` sends H.264 High 4:4:4 (`yuv444p`), which hardware decoders on TV boxes can't play without conversion.
 5. First channel number: pick one, like `47`.
-6. Save.
+6. Press **Add it**.
 
 The weather channel joins your lineup. Emby and Jellyfin show it after their next guide refresh.
 

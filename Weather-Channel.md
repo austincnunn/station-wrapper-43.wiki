@@ -33,11 +33,13 @@ Add one line to `.env`, next to the compose file, and start again:
 
 ```bash
 cd ~/fieldstation42
-echo 'WEATHER_CHANNEL=1' >> .env
+echo 'COMPOSE_PROFILES=weather' >> .env
 docker compose up -d
 ```
 
 Two more containers start. The first time takes a few minutes, because Docker downloads them.
+
+> **Switched it on before 13 November 2026?** The line was `WEATHER_CHANNEL=1` then, and your compose file still goes by it: nothing to do. If you download the compose file again, add `COMPOSE_PROFILES=weather` as well, or the two containers stop coming up (the server's log tells you).
 
 A channel called **Weather** joins your lineup. It gets channel 3, or the next free number if 3 is taken. You can see it on the dashboard's **Sources** page.
 
@@ -60,7 +62,7 @@ Emby and Jellyfin show the new channel after their next guide refresh. If you us
 - **It always runs.** The hidden browser draws the forecast all day, even when nobody is watching. It uses about half a CPU core and 500 MB of memory.
 - **Anyone on your network can read the place.** The page the hidden browser opens has no login, so anyone who can reach port 5004 can see the ZIP code you typed. Don't put the server on the internet.
 - **To change its number or name**, use the **Sources** page.
-- **To remove it**, delete the Weather source on the **Sources** page. Then take `WEATHER_CHANNEL=1` out of `.env` and remove the two containers:
+- **To remove it**, delete the Weather source on the **Sources** page. Then take `COMPOSE_PROFILES=weather` out of `.env` and remove the two containers:
 
   ```bash
   docker rm -f station-wrapper-43-ws4channels station-wrapper-43-ws4kp
@@ -70,7 +72,7 @@ Emby and Jellyfin show the new channel after their next guide refresh. If you us
 
 Use this if you want to choose which screens show (hourly, radar, extended forecast), want widescreen, or already run WeatherStar somewhere. You set up the look on the WeatherStar page and hand its link to your own capture container.
 
-You don't need `WEATHER_CHANNEL=1` for this. If you did the easy way first, remove that channel as shown above, so you don't draw the weather twice.
+You don't need `COMPOSE_PROFILES=weather` for this. If you did the easy way first, remove that channel as shown above, so you don't draw the weather twice.
 
 You need WeatherStar 4000+ running somewhere on your network. These steps assume it's at `http://192.168.1.10:8080`.
 

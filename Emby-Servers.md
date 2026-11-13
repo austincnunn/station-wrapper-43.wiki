@@ -73,6 +73,7 @@ server's tuner, like the guide channel. A channel that mixes your media and Emby
 ## Good to know
 
 - The `Emby` folder shows up on the Files page when the media pool is on (`SYNC_ENABLED=1`, as in [Server Setup](Server-Setup) step 3), or when the server has no videos of its own at all.
+- A **Music Videos** library works too: its videos go in a folder per artist, `Emby/<server>/<library>/<Artist>/<Song>.mkv`, and the guide names each by artist and song. Music (songs without video) is not mirrored.
 - Subtitles from Emby or Jellyfin aren't on these channels yet.
 - **Sign out** forgets the tokens but keeps the placeholders, so your lists still work after you sign in again.
 - A friend's server that only has an internet address must be reachable from your server. If it isn't, the Sources page

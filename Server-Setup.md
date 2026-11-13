@@ -225,7 +225,7 @@ You don't need to manage these. It helps to know they exist when you read the lo
 | Keeper | Adds schedule days so no channel ever runs out. It adds a day each morning. |
 | Farm | Makes genre folders from `.nfo` files. Videos with no `.nfo` go into `Unclassified`. |
 | Prefetch | Reads the next videos from the NAS into RAM ahead of time. |
-| Emby mirror | Optional ([Emby Servers](Emby-Servers)): mirrors chosen Emby Connect libraries into `media-links/Emby/` every 6 hours. |
+| Emby mirror | Optional ([Emby Servers](Emby-Servers)): mirrors the libraries of your Emby and Jellyfin servers into `media-links/Emby/` every 6 hours, and makes a list for each. |
 
 ## Your files
 

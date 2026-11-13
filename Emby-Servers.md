@@ -1,12 +1,14 @@
 # Emby and Jellyfin Servers
 
 You can use shows and movies from **any Emby server on your Emby Connect account** on your channels, and from **any
-Emby or Jellyfin server you have a login for**. That can be your own server, or a friend's server they shared with you. You pick shows on the Files page and put them on channels, the same
-way you do with your own media.
+Emby or Jellyfin server you have a login for**. That can be your own server, or a friend's server they shared with you.
+
+You sign in, and that is the whole setup. The wrapper reads the server's libraries and makes a **list** for each one,
+ready to put on a channel. You can also pick single shows on the Files page, the same way you do with your own media.
 
 ## How it works
 
-The wrapper can only schedule files it can see. So for each Emby or Jellyfin library you choose, it makes a tiny **placeholder**
+The wrapper can only schedule files it can see. So for each Emby or Jellyfin library it uses, it makes a tiny **placeholder**
 for every show episode and movie. A placeholder is a black video, about 1.5 KB, exactly as long as the real one. It also
 gets a `.nfo` file (for the guide) and the poster.
 
@@ -32,15 +34,37 @@ Starting a new server whose videos all come from Emby or Jellyfin? The installer
 2. For Emby, sign in with your **Emby Connect** name (or email) and password. The password is only sent to Emby Connect. It is
    never saved. The wrapper keeps the tokens Emby gives it in `config/tuner/emby.json`, which only its owner can read.
    No Emby Connect, or a Jellyfin server? See [Adding a server by its address](#adding-a-server-by-its-address) below, then carry on from here.
-3. Tick a server. Press **Choose libraries** and tick the ones you want.
-4. Press **Read the servers now**. A library of a few hundred videos takes seconds.
-5. Open the **Files** page. Your libraries are under `Emby/<server>/<library>`. Add a show, a season or a movie to a list,
-   or follow it so new episodes are added on their own.
-6. On the **Stations** page, put the list on a channel and build it. A show in a slot plays its episodes in order, with
+3. If your account has more than one server, the page asks **Which servers do you want to use?** Untick the ones you
+   don't want and press **Use these servers**. With only one server there is nothing to ask, so it is used.
+4. That's it. The wrapper reads each server you picked. It chooses the libraries of **shows, movies and music videos**
+   by itself, and makes a list for each one. A list is named after the server and the library, like
+   `Basement - TV shows`. A library of a few hundred videos takes seconds. The first read of a big server far away can
+   take a quarter of an hour. The Sources page says when the last read finished and how many lists it made.
+5. On the **Stations** page, put a list on a channel and build it. A show in a slot plays its episodes in order, with
    breaks, like any other show.
 
-The wrapper reads the servers again every 6 hours (`EMBY_SYNC_HOURS`). New episodes get placeholders. Videos deleted
-from a server lose theirs. If a server can't be reached, its placeholders stay until it's back.
+Want one show, not a whole library? Open the **Files** page (**Lists & files** on the dashboard). Your libraries are
+under `Emby/<server>/<library>`. Add a show, a season or a movie to a list of your own, or use a series directly on a
+channel.
+
+The wrapper reads the servers again every 6 hours (`EMBY_SYNC_HOURS`). New episodes get placeholders, and each
+library's list picks them up by itself. Videos deleted from a server lose their placeholder. If a server can't be
+reached, its placeholders stay until it's back.
+
+## Leaving things out
+
+Everything above happens without you choosing libraries. The ticks are there for when you want less, or more.
+
+- **A server you don't want.** Untick it in the "Which servers" question, or press **None for now** to read nothing.
+  Later, tick the box beside a server's name on its card to use it. A server that was never read is read right away.
+- **A library you don't want.** On the server's card, press **Choose libraries** and untick it. Press **Read the
+  servers now**. Its videos leave the Files page. Its list stays, so delete the list on the Files page if you don't
+  want it.
+- **A library that wasn't chosen for you.** Only shows, movies, music videos and mixed libraries are chosen. Tick
+  another one (home videos, say) under **Choose libraries** and press **Read the servers now**. It gets a list too.
+- **A list you don't want.** Delete it on the Files page. A list is made once for each library, so it stays deleted.
+- **A server you set up before this was automatic** keeps the libraries you ticked. Each of them gets a list at the
+  next read.
 
 ## Adding a server by its address
 
@@ -51,7 +75,8 @@ same way: one that isn't on Emby Connect, or one on your own network you'd rathe
 2. Pick **Emby** or **Jellyfin**.
 3. Type the server's address, like `http://192.168.1.20:8096`.
 4. Type a user name on that server and its password. Press **Add a server by its address**.
-5. The server joins the list, already ticked. Carry on from step 3 above.
+5. The server joins the list, already ticked, and is read at once. Its libraries become lists, as in step 4 above.
+   There is no "Which servers" question here: you already named the one you want.
 
 Things that differ from Emby Connect:
 

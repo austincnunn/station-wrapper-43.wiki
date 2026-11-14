@@ -62,7 +62,9 @@ Open `http://192.168.1.20:5005` in a browser and log in. You get the same player
 
 When you change channel, a bar shows for a few seconds with the channel's number and name, the time, and what is on until when. It is the same bar the TV apps show.
 
-**Full screen** fills the window with the picture, and keeps the controls under it so you can still change channel. In most browsers it takes over the whole screen. Press **Esc** or the button again to go back.
+**Full screen** fills the window with the picture, with the controls along the bottom so you can still change channel. In most browsers it takes over the whole screen. Press **Esc** or the button again to go back.
+
+**The controls hide by themselves.** After four seconds without the mouse they fade away, and so does the pointer. Move the mouse and they come back. The keys keep working while they are hidden.
 
 **Picture quality** is the list next to the volume. On a slow connection, pick a lower one: **Low** and **Medium** send a smaller picture (854x480), **Extra Medium** and **Full** send the full size. In a small player they can look the same. Press **Stats** to see what is really playing, in the corner of the picture:
 

@@ -58,6 +58,12 @@ Do this for each person. To change someone's channels or password later, press *
 
 Open `http://192.168.1.20:5005` in a browser and log in. You get the same player as the dashboard's Watch page: channel up and down, a guide, captions and picture quality. A login lasts 30 days. **Log out** is next to the controls.
 
+**Keys:** the up and down arrows change the channel, left and right change the volume. **M** mutes, **C** turns captions on, **F** goes full screen. You can also type a number in the **Channel #** box and press **Go**.
+
+When you change channel, a bar shows for a few seconds with the channel's number and name, the time, and what is on until when. It is the same bar the TV apps show.
+
+**Full screen** fills the window with the picture, and keeps the controls under it so you can still change channel. In most browsers it takes over the whole screen. Press **Esc** or the button again to go back.
+
 **Picture quality** is the list next to the volume. On a slow connection, pick a lower one: **Low** and **Medium** send a smaller picture (854x480), **Extra Medium** and **Full** send the full size. In a small player they can look the same. Press **Stats** to see what is really playing, in the corner of the picture:
 
 ```
@@ -69,7 +75,7 @@ That is the picture size, how fast the video is arriving, and the quality you pi
 ## Day to day
 
 - **Stop all logins for a while:** **Settings → Players → Web viewer → Switch off**. It works right away and nothing restarts. The viewer tells everyone it is switched off. **Switch on** brings it back.
-- **See who is watching:** **Settings → Status**. The **Web viewer** line shows how long it has been running, how many viewers you have set up, and who is watching which channel right now.
+- **See who is watching:** **Settings → Status**. Each viewer who is watching has a row under **Players**, with their channel. The **Web viewer** line above it shows how long the viewer has been running and how many viewers you have set up.
 
 ## Putting it on the internet
 

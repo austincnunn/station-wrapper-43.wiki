@@ -63,6 +63,7 @@ Extras:
 
 - [Let an AI Agent Build Your Channels](Agent-Prompt): a prompt to paste into Claude Code or a similar agent. It plans a lineup from your library and builds it after you say yes.
 - [Block Channels](Block-Channels): channels that change shows by time of day, with little "bump" cards between them.
+- [Web Viewer](Web-Viewer): let other people watch in a web browser, each with a login and their own channels. The part to put behind a reverse proxy.
 - [Weather Channel](Weather-Channel): a retro WeatherStar 4000 channel.
 - [YouTube Channel](YouTube-Channel): YouTube's TV app as a channel you cast to from your phone.
 - [Emby Servers](Emby-Servers): use shows and movies from any Emby or Jellyfin server you can sign in to. Sign in, and each library becomes a list.

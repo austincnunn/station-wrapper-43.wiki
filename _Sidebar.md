@@ -11,6 +11,7 @@
 
 **Extras**
 - [Block Channels](Block-Channels)
+- [Web Viewer](Web-Viewer)
 - [Weather Channel](Weather-Channel)
 - [YouTube Channel](YouTube-Channel)
 - [Emby and Jellyfin Servers](Emby-Servers)

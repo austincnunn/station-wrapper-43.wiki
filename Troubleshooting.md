@@ -63,7 +63,7 @@ The container uses the server's time zone through `/etc/localtime`. Check it wit
 
 ## Things not to do
 
-- **Don't put port 4242 on the internet.** FieldStation42's console has no login. Port 5004 has the dashboard login, but it's still best kept on your own network.
+- **Don't put port 4242 on the internet.** FieldStation42's console has no login. Port 5004 has the dashboard login, but it plays every channel with no login, so keep it on your own network too. To let people watch from outside, use the [Web Viewer](Web-Viewer) (port 5005) behind a reverse proxy. Its page has its own list of problems.
 - **Don't run the project's test suite inside your running container.** Some tests write over `/config/tuner/config.json`, which is your real settings file. If you want to run the tests, start a separate, throwaway container that points `FS42_TUNER_CONF` at a temporary file.
 - **Don't write into your media folders.** The wrapper only ever reads them, and everything it makes is links in `data/catalog`. Keep it that way, so your media server's libraries stay clean.
 - **Don't "follow" a folder into a loop channel's list.** The new videos land in subfolders, and a loop never plays them.

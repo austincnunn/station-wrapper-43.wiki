@@ -58,6 +58,14 @@ Do this for each person. To change someone's channels or password later, press *
 
 Open `http://192.168.1.20:5005` in a browser and log in. You get the same player as the dashboard's Watch page: channel up and down, a guide, captions and picture quality. A login lasts 30 days. **Log out** is next to the controls.
 
+**Picture quality** is the list next to the volume. On a slow connection, pick a lower one: **Low** and **Medium** send a smaller picture (854x480), **Extra Medium** and **Full** send the full size. In a small player they can look the same. Press **Stats** to see what is really playing, in the corner of the picture:
+
+```
+855×480 · 1.1 Mbps arriving · Low: 1000k video
+```
+
+That is the picture size, how fast the video is arriving, and the quality you picked. Press **Stats** again to hide it.
+
 ## Day to day
 
 - **Stop all logins for a while:** **Settings → Players → Web viewer → Switch off**. It works right away and nothing restarts. The viewer tells everyone it is switched off. **Switch on** brings it back.
